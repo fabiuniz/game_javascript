@@ -2,6 +2,7 @@ class cls_game {
     constructor() {
         this.canvas = document.getElementById('gameCanvas');
         this.ctx = this.canvas.getContext('2d');
+        this.prevKeyState = {};
 
         /* Definição dos estados do jogo*/
         this.VM_STANDBY = 0;
@@ -237,7 +238,94 @@ class cls_game {
         }
     }
 
+    vrf_cmds(gp) {
+        const pressedButtons = gp.buttons
+        .map((b, i) => (b.pressed ? i : null))
+        .filter((i) => i !== null);
+        const axesValues = gp.axes.map((val, i) => ({
+            i,
+            v: Number(val.toFixed(2))
+        }));
+        const resumoAxes = gp.axes
+            .map((v, i) => `${i}:${v.toFixed(2)}`)
+            .join(' | ');
+        console.log('btns:', pressedButtons, '| axes:', resumoAxes);
+    }
+
+    updateGamepadInput() {
+        if (!navigator.getGamepads) return;
+        const gamepads = Array.from(navigator.getGamepads()).filter(Boolean);
+        if (gamepads.length === 0) return;
+
+        if (!this.gamepadState) this.gamepadState = {};
+
+        const deadzone = 0.5;
+        const mappedInputs = {
+            ArrowLeft: false,
+            ArrowRight: false,
+            ArrowUp: false,
+            ArrowDown: false,
+            j: false,
+            s: false,
+            l1: false,
+            r1: false,
+            l2: false,
+            r2: false,
+            l3: false,
+            r3: false,
+            select: false,
+            start: false
+        };
+
+        for (const gp of gamepads) {
+            const axisX = gp.axes[0] || 0;
+            const axisY = gp.axes[1] || 0;
+            const pov = gp.axes.length > 9 ? gp.axes[9] : null;
+            const povLeft = pov !== null && pov > 0.5 && pov < 0.9;
+            const povRight = pov !== null && pov > -0.6 && pov < -0.2;
+            const povUp = pov !== null && pov >= -1.05 && pov < -0.8;
+
+            if (axisX < -deadzone || gp.buttons[14]?.pressed || povLeft) mappedInputs.ArrowLeft = true;
+            if (axisX > deadzone || gp.buttons[15]?.pressed || povRight) mappedInputs.ArrowRight = true;
+            if (axisY < -deadzone) mappedInputs.ArrowUp = true;
+            if (axisY > deadzone) mappedInputs.ArrowDown = true;
+            if (gp.buttons[0]?.pressed || gp.buttons[2]?.pressed || gp.buttons[12]?.pressed || povUp) mappedInputs.j = true;
+            if (gp.buttons[1]?.pressed || gp.buttons[3]?.pressed || gp.buttons[7]?.pressed) mappedInputs.s = true;
+            if (gp.buttons[4]?.pressed) mappedInputs.l1 = true;
+            if (gp.buttons[5]?.pressed) mappedInputs.r1 = true;
+            if (gp.buttons[6]?.pressed) mappedInputs.l2 = true;
+            if (gp.buttons[7]?.pressed) mappedInputs.r2 = true;
+            if (gp.buttons[8]?.pressed) mappedInputs.select = true;
+            if (gp.buttons[9]?.pressed) mappedInputs.start = true;
+            if (gp.buttons[10]?.pressed) mappedInputs.l3 = true;
+            if (gp.buttons[11]?.pressed) mappedInputs.r3 = true;
+
+            // Loga quando houver qualquer botão pressionado ou eixo fora da zona morta
+            // Dentro do loop `for (const gp of gamepads)` em updateGamepadInput():
+            const anyPressed = gp.buttons.some(b => b.pressed);
+            const anyAxisMoved = gp.axes.some((v, idx) => {
+                if (idx === 9) return Math.abs(v - 3.29) > 0.1; // ignora o repouso em 3.29
+                return Math.abs(v) > 0.55; // ignora drift leve como -0.38
+            });
+
+            if (anyPressed || anyAxisMoved) {
+                this.vrf_cmds(gp);
+            }
+        }
+
+        for (const [key, isPressed] of Object.entries(mappedInputs)) {
+            if (isPressed) {
+                this.keyState[key] = true;
+                this.gamepadState[key] = true;
+            } else if (this.gamepadState[key]) {
+                this.keyState[key] = false;
+                this.gamepadState[key] = false;
+            }
+        }
+    }
+
     update(timestamp) {
+        this.updateGamepadInput();
         // Calcular deltaTime para animações consistentes
         this.deltaTime = timestamp - this.lastFrameTime;
         this.lastFrameTime = timestamp;
@@ -340,6 +428,10 @@ class cls_game {
 
         window.addEventListener('keyup', (e) => {
             this.keyState[e.key] = false;
+        });
+
+        window.addEventListener('gamepadconnected', (e) => {
+            console.log('Joystick conectado:', e.gamepad.id, 'mapping:', e.gamepad.mapping, 'botões:', e.gamepad.buttons.length, 'eixos:', e.gamepad.axes.length);
         });
 
         // Controles Virtuais (Mapeamento dos botões da tela para as mesmas chaves do teclado)
