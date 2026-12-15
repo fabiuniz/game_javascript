@@ -20,9 +20,10 @@ const GAME_CONFIG = {
     // Índices dos quadros usados em cada estado do personagem
     frames: {
       standby: [2],       // Parado
-      walk: [6, 7],       // Andando
+      walk: [9, 6, 7],       // Andando
       shoot: [12, 11],    // Atirando
-      jump: [16, 17],     // Pulando
+      jump: [17, 8, 16],     // Pulando
+      climb: [14, 15],    // Subindo/descendo escada
     },
   },
 };
