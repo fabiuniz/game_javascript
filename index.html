@@ -5,17 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo Megaman - Animação por Sprites</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎮</text></svg>"/>
-    <link rel="stylesheet" href="css/images.css" data-precedence="next">        
+    <link rel="stylesheet" href="css/images.css" data-precedence="next">
 </head>
 <body>
     <h1>Megaman Runner - Animação Melhorada</h1>
+
     <div class="game-container">
         <canvas id="gameCanvas" width="800" height="265"></canvas>
     </div>
+
+    <div id="debugHud" class="debug-hud" aria-live="polite">
+        <span id="hudAction">Ação: Parado</span> |
+        <span id="hudTime">Tempo da ação: 0</span> |
+        <span id="hudPos">Posição da tela: 0</span>
+    </div>
+
     <div class="controls">
         <h3>Controles</h3>
         <p><span class="key">←</span> <span class="key">→</span> Mover | <span class="key">J</span> Pular | <span class="key">S</span> Atirar</p>
-        
+
         <div class="mobile-controls">
             <button id="btnLeft" class="game-btn">← Left</button>
             <button id="btnRight" class="game-btn">Right →</button>
@@ -23,7 +31,17 @@
             <button id="btnShoot" class="game-btn">Shoot (S)</button>
         </div>
     </div>
-    <div class="sprite-preview" id="spritePreview"></div>    
+
+    <div class="sprite-preview" id="spritePreview"></div>
+
+    <!-- Ordem importa quando não há type="module" -->
+    <script src="js/config.js"></script>
+    <script src="js/assetLoader.js"></script>
+    <script src="js/inputManager.js"></script>
+    <script src="js/projectile.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
-<script src="js/script.js"></script>
