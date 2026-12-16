@@ -21,7 +21,7 @@ const GAME_CONFIG = {
     frames: {
       standby: [2],       // Parado
       walk: [9, 6, 7],       // Andando
-      shoot: [12, 11],    // Atirando
+      shoot: [11, 12],    // Atirando
       jump: [17, 8, 16],     // Pulando
       climb: [14, 15],    // Subindo/descendo escada
     },

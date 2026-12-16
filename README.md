@@ -10,7 +10,7 @@
 
 Este repositório contém um pequeno prototipo de jogo desenvolvido em JavaScript, que ilustra a lógica de programação e o uso de algoritmos para criar uma experiência de jogo interativa. O jogo envolve um personagem que pode se mover, pular e atirar, proporcionando uma base para entender os fundamentos do desenvolvimento de jogos.
 
-![Screenshot](images/screenshot.png)
+![Screenshot](assets/images/screenshot.png)
 
 ## ✨ Funcionalidades
 
