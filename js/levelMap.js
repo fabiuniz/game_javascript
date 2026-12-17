@@ -7,7 +7,7 @@ class cls_LevelMap {
     // Mapa horizontal por colunas (cada caractere = 1 coluna de tileSize px)
     // Legenda: '.' chão | '_' buraco | '=' plataforma alta | 'H' escada (168 <-> 232)
     const asciiMap =
-      "........__HH====H........__===__HH====H........";
+      "........................====H........____===____.H====........===";
 
     this.columns = this.parseAsciiMap(asciiMap);
   }
