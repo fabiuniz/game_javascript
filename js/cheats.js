@@ -13,6 +13,14 @@ class cls_Cheats {
       pillar: 7,  // R2
       player: 11, // R3
     };
+    this.keyMap = {
+      floor: "1",
+      forest: "2",
+      ceiling: "3",
+      pillar: "4",
+      player: "5",
+    };
+    this._prevKeys = {};
 
     this.variantSets = {
       floor: [],
@@ -33,7 +41,13 @@ class cls_Cheats {
     this.rebuildVariantSets();
     this.loadVariantsManifest();
   }
-
+  isKeyJustPressed(targetKey) {
+    if (!targetKey || !this.game || !this.game.input) return false;
+    const pressed = Boolean(this.game.input.isPressed(targetKey));
+    const wasPressed = Boolean(this._prevKeys[targetKey]);
+    this._prevKeys[targetKey] = pressed;
+    return pressed && !wasPressed;
+  }
   rebuildVariantSets() {
     this.variantSets = {
       floor: ["chao", "chao_1", "chao_2", "chao_3"].filter((k) => this.images[k]),
@@ -122,7 +136,19 @@ class cls_Cheats {
     if (this.isGamepadButtonJustPressed(this.buttonMap.ceiling)) this.cycleVariant("ceiling");
     if (this.isGamepadButtonJustPressed(this.buttonMap.pillar)) this.cycleVariant("pillar");
     if (this.isGamepadButtonJustPressed(this.buttonMap.player)) this.cycleVariant("player");
-  }
+    if (this.isGamepadButtonJustPressed(this.buttonMap.floor) || this.isKeyJustPressed(this.keyMap.floor)) {this.cycleVariant("floor");}
+    if (this.isGamepadButtonJustPressed(this.buttonMap.forest) || this.isKeyJustPressed(this.keyMap.forest)) { this.cycleVariant("forest"); }
+    if (this.isGamepadButtonJustPressed(this.buttonMap.ceiling) || this.isKeyJustPressed(this.keyMap.ceiling)) {
+      this.cycleVariant("ceiling");
+    }
+    if (this.isGamepadButtonJustPressed(this.buttonMap.pillar) || this.isKeyJustPressed(this.keyMap.pillar)) {
+      this.cycleVariant("pillar");
+    }
+    if (this.isGamepadButtonJustPressed(this.buttonMap.player) || this.isKeyJustPressed(this.keyMap.player)) {
+      this.cycleVariant("player");
+    }
+}
+ 
 
   async loadVariantsManifest() {
     if (typeof loadImages !== "function") return;
