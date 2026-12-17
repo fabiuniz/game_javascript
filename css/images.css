@@ -10,13 +10,13 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    overflow-x: hidden;
 }
 
 .game-container {
     position: relative;
     width: 100%;
     max-width: 800px;
+    min-width: 0;
     margin-bottom: 16px;
 }
 
@@ -33,6 +33,7 @@ canvas {
 .controls {
     width: 100%;
     max-width: 800px;
+    min-width: 0;
     margin: 12px auto 0;
 }
 
@@ -58,6 +59,7 @@ canvas {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     width: 100%;
     max-width: 800px;
+    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -114,6 +116,7 @@ canvas {
 .ps2-controller {
     width: 100%;
     max-width: 800px;
+    min-width: 0;
     margin: 0 auto 14px;
     padding: clamp(10px, 2.5vw, 20px);
     border-radius: clamp(18px, 3vw, 28px);
@@ -138,7 +141,8 @@ canvas {
     flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    gap: clamp(8px, 3vw, 24px);
+    gap: clamp(6px, 2vw, 24px);
+    min-width: 0;
 }
 
 .ps2-btn {
@@ -161,14 +165,15 @@ canvas {
 
 /* D-Pad em cruz escalável (Cima, Baixo, Esquerda, Direita) */
 .ps2-dpad-cross {
-    --pad-size: clamp(32px, 9.2vw, 52px);
+    --pad-size: clamp(28px, 8.2vw, 52px);
     display: grid;
     grid-template-columns: repeat(3, var(--pad-size));
     grid-template-rows: repeat(3, var(--pad-size));
     gap: clamp(2px, 0.8vw, 4px);
     align-items: center;
     justify-items: center;
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
 }
 
 .ps2-dir {
@@ -197,14 +202,15 @@ canvas {
 
 /* 4 botões de face em losango à direita */
 .ps2-face-diamond {
-    --face-size: clamp(34px, 9.8vw, 54px);
+    --face-size: clamp(28px, 8.4vw, 54px);
     display: grid;
     grid-template-columns: repeat(3, var(--face-size));
     grid-template-rows: repeat(3, var(--face-size));
     gap: clamp(2px, 0.8vw, 4px);
     align-items: center;
     justify-items: center;
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
 }
 
 .ps2-face {
