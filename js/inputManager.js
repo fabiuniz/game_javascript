@@ -6,11 +6,14 @@ class cls_InputManager {
     this.gamepadState = {}; // Rastreia o que foi ativado especificamente pelo controle
     // Liga os botões HTML da tela às mesmas chaves usadas no teclado
     this.buttonMapping = [
+      { id: "btnUp", key: "ArrowUp" },
+      { id: "btnDown", key: "ArrowDown" },
       { id: "btnLeft", key: "ArrowLeft" },
       { id: "btnRight", key: "ArrowRight" },
       { id: "btnJump", key: "j" },
       { id: "btnShoot", key: "s" },
     ];
+
     this.bindEvents(); // Registra os ouvintes de teclado, controle e botões da tela
   }
 
