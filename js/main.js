@@ -21,6 +21,10 @@ class cls_Game {
     this.gameOverTimer = 0; // Contador para reinício automático após Game Over
 
     this.lastTime = performance.now(); // Marca o instante do último quadro para calcular dt
+
+    // Sistema de cheats e troca de variantes de assets
+    this.cheats = typeof cls_Cheats === "function" ? new cls_Cheats(this, images) : null;
+    window.cheats = this.cheats;
   }
 
   // Reinicia toda a partida do zero
@@ -114,6 +118,10 @@ class cls_Game {
   // Atualiza a lógica do jogo (entradas, jogador, cenário, inimigos, projéteis e colisões)
   update(dt) {
     this.input.update(); // Lê controles (como gamepad) e atualiza o estado das teclas
+
+    if (this.cheats) {
+      this.cheats.update();
+    }
 
     // Se estiver em Game Over, aguarda o timer ou reinício imediato com 'r'
     if (this.isGameOver) {

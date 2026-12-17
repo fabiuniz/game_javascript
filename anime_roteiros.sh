@@ -4,6 +4,23 @@ mkdir -p "${ROTEIRO_DIR}"
 cd ${ROTEIRO_DIR}
 
 cat <<'EOF' > prompt.txt
+
+Crie um asset em pixel art no tema [NOME DO AMBIENTE] (ex.: nuvens, vulcão, caverna de cristal, cyberpunk), usando a imagem anexada como referência visual de estrutura, composição e nível de detalhe.
+  Regras obrigatórias:
+  Proporção exata do arquivo: siga rigorosamente a proporção da imagem de referência (quadrada, horizontal panorâmica ou vertical estreita), sem distorcer ou espremer o desenho.
+  Estilo: pixel art retrô/16-bit nítida, com cores e elementos coerentes com o ambiente [NOME DO AMBIENTE].
+  Modo de cor e formato: RGB, .png, sem texto ou marcas d'água.
+  Dimensões alvo: [DIMENSÃO EXATA: ex. 32x32, 765x135, 21x65, 800x323].
+------------------
+Crie uma grade de sprites em pixel art usando o personagem da primeira imagem como referência visual (cores, armadura, detalhes e proporções), substituindo cada sprite da segunda imagem.
+Regras obrigatórias:
+  Mantenha exatamente a mesma disposição em grade, alinhamento, espaçamento, posições, poses e proporções da segunda imagem.
+  Adapte os efeitos (como tiros e o feixe de energia) para combinar com a paleta de cores e o estilo do personagem da primeira imagem.
+  Dimensões exatas: 628x603 pixels.
+  Formato: .png.
+  Fundo: totalmente transparente (sem fundo preto, branco ou qualquer cor sólida).
+
+------------------
 Atue como um roteirista técnico e diretor de animação 2D programática.
 Crie um roteiro completo para uma animação curta sobre: [DESCREVA AQUI A HISTÓRIA, O AMBIENTE E O QUE O PERSONAGEM FAZ].
 
