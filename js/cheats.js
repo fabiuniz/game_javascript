@@ -4,6 +4,10 @@ class cls_Cheats {
     this.game = game;
     this.images = Object.assign({}, images || {});
     this._prevButtons = {};
+    this.rebuildVariantSets();
+    this.loadVariantsManifest();
+    this.bindTouchKeyButtons();
+
     
     // Índices padrão (ajustáveis conforme o mapeamento do Twin USB no console)
     this.buttonMap = buttonMap || {
@@ -129,25 +133,52 @@ class cls_Cheats {
     this.game.hp = hp;
     this.game.isGameOver = false;
   }
+  setVirtualKey(key, pressed) {
+    if (!key) return;
+    const input = this.game && this.game.input;
+    if (input && typeof input.setKey === "function") {
+      input.setKey(key, pressed);
+    } else if (input && input.keys && typeof input.keys === "object") {
+      input.keys[key] = pressed;
+    }
+  }
+
+  bindTouchKeyButtons() {
+    const buttons = document.querySelectorAll(".cheat-btn[data-key]");
+    buttons.forEach((btn) => {
+      const key = btn.dataset.key;
+      const variant = btn.dataset.variant;
+
+      const onPress = (e) => {
+        e.preventDefault();
+        this.setVirtualKey(key, true);
+        if (variant) {
+          this.cycleVariant(variant);
+        }
+      };
+
+
+      const onRelease = (e) => {
+        e.preventDefault();
+        this.setVirtualKey(key, false);
+      };
+
+      btn.addEventListener("pointerdown", onPress, { passive: false });
+      btn.addEventListener("pointerup", onRelease, { passive: false });
+      btn.addEventListener("pointercancel", onRelease, { passive: false });
+      btn.addEventListener("pointerleave", onRelease, { passive: false });
+    });
+  }
 
   update() {
-    if (this.isGamepadButtonJustPressed(this.buttonMap.floor)) this.cycleVariant("floor");
-    if (this.isGamepadButtonJustPressed(this.buttonMap.forest)) this.cycleVariant("forest");
-    if (this.isGamepadButtonJustPressed(this.buttonMap.ceiling)) this.cycleVariant("ceiling");
-    if (this.isGamepadButtonJustPressed(this.buttonMap.pillar)) this.cycleVariant("pillar");
-    if (this.isGamepadButtonJustPressed(this.buttonMap.player)) this.cycleVariant("player");
-    if (this.isGamepadButtonJustPressed(this.buttonMap.floor) || this.isKeyJustPressed(this.keyMap.floor)) {this.cycleVariant("floor");}
-    if (this.isGamepadButtonJustPressed(this.buttonMap.forest) || this.isKeyJustPressed(this.keyMap.forest)) { this.cycleVariant("forest"); }
-    if (this.isGamepadButtonJustPressed(this.buttonMap.ceiling) || this.isKeyJustPressed(this.keyMap.ceiling)) {
-      this.cycleVariant("ceiling");
+    const groups = ["floor", "forest", "ceiling", "pillar", "player"];
+    for (const group of groups) {
+      if (this.isGamepadButtonJustPressed(this.buttonMap[group]) || this.isKeyJustPressed(this.keyMap[group])) {
+        this.cycleVariant(group);
+      }
     }
-    if (this.isGamepadButtonJustPressed(this.buttonMap.pillar) || this.isKeyJustPressed(this.keyMap.pillar)) {
-      this.cycleVariant("pillar");
-    }
-    if (this.isGamepadButtonJustPressed(this.buttonMap.player) || this.isKeyJustPressed(this.keyMap.player)) {
-      this.cycleVariant("player");
-    }
-}
+  }
+
  
 
   async loadVariantsManifest() {
