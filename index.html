@@ -9,29 +9,10 @@
 </head>
 <body>
     <h1>Megaman Runner - Animação Melhorada</h1>
-
     <div class="game-container">
         <canvas id="gameCanvas" width="800" height="265"></canvas>
     </div>
-
-    <div id="debugHud" class="debug-hud" aria-live="polite">
-        <span id="hudAction">Ação: Parado</span> |
-        <span id="hudTime">Tempo da ação: 0</span> |
-        <span id="hudPos">Posição da tela: 0</span>
-    </div>
-
     <div class="controls">
-        <h3>Controles</h3>
-        <p><span class="key">←</span> <span class="key">→</span> Mover | <span class="key">J</span> Pular | <span class="key">S</span> Atirar</p>
-        <p class="cheat-hint">
-            Variantes:
-            <span class="key">1</span> / <span class="key">L1</span> Chão |
-            <span class="key">2</span> / <span class="key">R1</span> Floresta |
-            <span class="key">3</span> / <span class="key">L2</span> Teto |
-            <span class="key">4</span> / <span class="key">R2</span> Pilar |
-            <span class="key">5</span> / <span class="key">R3</span> Personagem
-        </p>
-
         <div class="ps2-controller" aria-label="Controle estilo PlayStation 2">
             <div class="ps2-shoulders" aria-label="Botões de ombro e variantes">
                 <button type="button" class="game-btn cheat-btn ps2-btn ps2-shoulder-btn" data-variant="floor" data-key="1">
@@ -50,7 +31,6 @@
                     <span class="ps2-tag">R3</span> 5 Personagem
                 </button>
             </div>
-
             <div class="ps2-main-deck">
                 <div class="ps2-dpad-cross" aria-label="Direcional">
                     <button type="button" id="btnUp" class="game-btn ps2-btn ps2-dir dpad-up" aria-label="Cima">↑</button>
@@ -80,6 +60,21 @@
                 </div>
             </div>
         </div>
+            <h3>Controles</h3>
+            <div id="debugHud" class="debug-hud" aria-live="polite">
+                <span id="hudAction">Ação: Parado</span> |
+                <span id="hudTime">Tempo da ação: 0</span> |
+                <span id="hudPos">Posição da tela: 0</span>
+            </div>
+            <p><span class="key">←</span> <span class="key">→</span> Mover | <span class="key">J</span> Pular | <span class="key">S</span> Atirar</p>
+            <p class="cheat-hint">
+                Variantes:
+                <span class="key">1</span> / <span class="key">L1</span> Chão |
+                <span class="key">2</span> / <span class="key">R1</span> Floresta |
+                <span class="key">3</span> / <span class="key">L2</span> Teto |
+                <span class="key">4</span> / <span class="key">R2</span> Pilar |
+                <span class="key">5</span> / <span class="key">R3</span> Personagem
+            </p>
     </div>
 
     <div class="sprite-preview" id="spritePreview"></div>
