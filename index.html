@@ -32,22 +32,54 @@
             <span class="key">5</span> / <span class="key">R3</span> Personagem
         </p>
 
-                <div class="mobile-controls">
-            <button id="btnLeft" class="game-btn">← Left</button>
-            <button id="btnRight" class="game-btn">Right →</button>
-            <button id="btnJump" class="game-btn">Jump (J)</button>
-            <button id="btnShoot" class="game-btn">Shoot (S)</button>
+        <div class="ps2-controller" aria-label="Controle estilo PlayStation 2">
+            <div class="ps2-shoulders" aria-label="Botões de ombro e variantes">
+                <button type="button" class="game-btn cheat-btn ps2-btn ps2-shoulder-btn" data-variant="floor" data-key="1">
+                    <span class="ps2-tag">L1</span> 1 Chão
+                </button>
+                <button type="button" class="game-btn cheat-btn ps2-btn ps2-shoulder-btn" data-variant="forest" data-key="2">
+                    <span class="ps2-tag">R1</span> 2 Floresta
+                </button>
+                <button type="button" class="game-btn cheat-btn ps2-btn ps2-shoulder-btn" data-variant="ceiling" data-key="3">
+                    <span class="ps2-tag">L2</span> 3 Teto
+                </button>
+                <button type="button" class="game-btn cheat-btn ps2-btn ps2-shoulder-btn" data-variant="pillar" data-key="4">
+                    <span class="ps2-tag">R2</span> 4 Pilar
+                </button>
+                <button type="button" class="game-btn cheat-btn ps2-btn ps2-shoulder-btn ps2-r3-btn" data-variant="player" data-key="5">
+                    <span class="ps2-tag">R3</span> 5 Personagem
+                </button>
+            </div>
+
+            <div class="ps2-main-deck">
+                <div class="ps2-dpad-cross" aria-label="Direcional">
+                    <button type="button" id="btnUp" class="game-btn ps2-btn ps2-dir dpad-up" aria-label="Cima">↑</button>
+                    <button type="button" id="btnLeft" class="game-btn ps2-btn ps2-dir dpad-left" aria-label="Mover para esquerda">←</button>
+                    <span class="dpad-center" aria-hidden="true"></span>
+                    <button type="button" id="btnRight" class="game-btn ps2-btn ps2-dir dpad-right" aria-label="Mover para direita">→</button>
+                    <button type="button" id="btnDown" class="game-btn ps2-btn ps2-dir dpad-down" aria-label="Baixo">↓</button>
+                </div>
+
+                <div class="ps2-face-diamond" aria-label="Botões de ação">
+                    <button type="button" id="btnY" class="game-btn ps2-btn ps2-face ps2-triangle face-top" aria-label="Triângulo / Y">
+                        <span>▲</span>
+                        <small>Y</small>
+                    </button>
+                    <button type="button" id="btnShoot" class="game-btn ps2-btn ps2-face ps2-square face-left" aria-label="Atirar (S)">
+                        <span>■</span>
+                        <small>S</small>
+                    </button>
+                    <button type="button" id="btnB" class="game-btn ps2-btn ps2-face ps2-circle face-right" aria-label="Círculo / B">
+                        <span>●</span>
+                        <small>B</small>
+                    </button>
+                    <button type="button" id="btnJump" class="game-btn ps2-btn ps2-face ps2-cross face-bottom" aria-label="Pular (J)">
+                        <span>✕</span>
+                        <small>J</small>
+                    </button>
+                </div>
+            </div>
         </div>
-
-        <div class="mobile-controls mobile-cheat-controls">
-            <button type="button" class="game-btn cheat-btn" data-variant="floor" data-key="1">1 Chão</button>
-            <button type="button" class="game-btn cheat-btn" data-variant="forest" data-key="2">2 Floresta</button>
-            <button type="button" class="game-btn cheat-btn" data-variant="ceiling" data-key="3">3 Teto</button>
-            <button type="button" class="game-btn cheat-btn" data-variant="pillar" data-key="4">4 Pilar</button>
-            <button type="button" class="game-btn cheat-btn" data-variant="player" data-key="5">5 Personagem</button>
-        </div>
-
-
     </div>
 
     <div class="sprite-preview" id="spritePreview"></div>
