@@ -1,14 +1,10 @@
 class cls_Cheats {
   constructor(game, images, buttonMap = null) {
-
     this.game = game;
     this.images = Object.assign({}, images || {});
     this._prevButtons = {};
-    this.rebuildVariantSets();
-    this.loadVariantsManifest();
-    this.bindTouchKeyButtons();
+    this._prevKeys = {};
 
-    
     // Índices padrão (ajustáveis conforme o mapeamento do Twin USB no console)
     this.buttonMap = buttonMap || {
       floor: 4,   // L1
@@ -17,6 +13,7 @@ class cls_Cheats {
       pillar: 7,  // R2
       player: 11, // R3
     };
+
     this.keyMap = {
       floor: "1",
       forest: "2",
@@ -24,7 +21,6 @@ class cls_Cheats {
       pillar: "4",
       player: "5",
     };
-    this._prevKeys = {};
 
     this.variantSets = {
       floor: [],
@@ -43,8 +39,10 @@ class cls_Cheats {
     };
 
     this.rebuildVariantSets();
-    this.loadVariantsManifest();
+    this.loadVariants();
+    this.bindTouchKeyButtons();
   }
+
   isKeyJustPressed(targetKey) {
     if (!targetKey || !this.game || !this.game.input) return false;
     const pressed = Boolean(this.game.input.isPressed(targetKey));
@@ -52,14 +50,26 @@ class cls_Cheats {
     this._prevKeys[targetKey] = pressed;
     return pressed && !wasPressed;
   }
+
   rebuildVariantSets() {
-    this.variantSets = {
-      floor: ["chao", "chao_1", "chao_2", "chao_3"].filter((k) => this.images[k]),
-      forest: ["floresta", "floresta_1", "floresta_2", "floresta_3"].filter((k) => this.images[k]),
-      ceiling: ["teto", "teto_1", "teto_2", "teto_3"].filter((k) => this.images[k]),
-      pillar: ["pilar", "pilar_1", "pilar_2", "pilar_3"].filter((k) => this.images[k]),
-      player: ["person", "person_1", "person_2", "person_3", "person_4"].filter((k) => this.images[k]),
-    };
+    const prefixes = [
+      { group: "floor", prefix: "chao" },
+      { group: "forest", prefix: "floresta" },
+      { group: "ceiling", prefix: "teto" },
+      { group: "pillar", prefix: "pilar" },
+      { group: "player", prefix: "person" },
+    ];
+
+    for (const { group, prefix } of prefixes) {
+      const keys = Object.keys(this.images).filter(
+        (k) => (k === prefix || k.startsWith(`${prefix}_`)) && this.images[k]
+      );
+      keys.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      this.variantSets[group] = keys;
+      if (this.variantIndex[group] >= keys.length) {
+        this.variantIndex[group] = 0;
+      }
+    }
   }
 
   isGamepadButtonJustPressed(buttonIndex) {
@@ -133,6 +143,7 @@ class cls_Cheats {
     this.game.hp = hp;
     this.game.isGameOver = false;
   }
+
   setVirtualKey(key, pressed) {
     if (!key) return;
     const input = this.game && this.game.input;
@@ -157,7 +168,6 @@ class cls_Cheats {
         }
       };
 
-
       const onRelease = (e) => {
         e.preventDefault();
         this.setVirtualKey(key, false);
@@ -179,62 +189,88 @@ class cls_Cheats {
     }
   }
 
- 
+  applyImageAliases() {
+    this.images.personSpriteSheet = this.images.personSpriteSheet || this.images.person;
+    this.images.floor = this.images.floor || this.images.chao;
+    this.images.ceiling = this.images.ceiling || this.images.teto;
+    this.images.pillar = this.images.pillar || this.images.pilar;
+    this.images.forest = this.images.forest || this.images.floresta;
 
-  async loadVariantsManifest() {
+    if (this.game && this.game.images) {
+      Object.assign(this.game.images, this.images);
+    }
+  }
+
+  async loadVariants({
+    owner = "fabiuniz",
+    repo = "game_javascript",
+    branch = "main",
+    folder = "assets/images",
+    maxSequential = 10,
+  } = {}) {
     if (typeof loadImages !== "function") return;
 
-    const manifest = {
-      // Personagem
-      person: "./assets/images/person.png",
-      person_1: "./assets/images/person_1.png",
-      person_2: "./assets/images/person_2.png",
-      person_3: "./assets/images/person_3.png",
-      person_4: "./assets/images/person_4.png",
+    const prefixes = [
+      { group: "floor", prefix: "chao" },
+      { group: "forest", prefix: "floresta" },
+      { group: "ceiling", prefix: "teto" },
+      { group: "pillar", prefix: "pilar" },
+      { group: "player", prefix: "person" },
+    ];
 
-      // Chão
-      chao: "./assets/images/chao.png",
-      chao_1: "./assets/images/chao_1.png",
-      chao_2: "./assets/images/chao_2.png",
-      chao_3: "./assets/images/chao_3.png",
+    let manifest = {};
 
-      // Teto
-      teto: "./assets/images/teto.png",
-      teto_1: "./assets/images/teto_1.png",
-      teto_2: "./assets/images/teto_2.png",
-      teto_3: "./assets/images/teto_3.png",
+    try {
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${folder}?ref=${encodeURIComponent(branch)}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      // Pilar
-      pilar: "./assets/images/pilar.png",
-      pilar_1: "./assets/images/pilar_1.png",
-      pilar_2: "./assets/images/pilar_2.png",
-      pilar_3: "./assets/images/pilar_3.png",
+      const files = await res.json();
+      if (Array.isArray(files)) {
+        for (const file of files) {
+          if (!file || file.type !== "file" || !file.name) continue;
+          if (!file.name.toLowerCase().endsWith(".png")) continue;
 
-      // Floresta
-      floresta: "./assets/images/floresta.png",
-      floresta_1: "./assets/images/floresta_1.png",
-      floresta_2: "./assets/images/floresta_2.png",
-      floresta_3: "./assets/images/floresta_3.png",
-    };
+          const key = file.name.replace(/\.png$/i, "");
+          const isKnownPrefix = prefixes.some(
+            ({ prefix }) => key === prefix || key.startsWith(`${prefix}_`)
+          );
+          if (isKnownPrefix) {
+            manifest[key] = `./${folder}/${file.name}`;
+          }
+        }
+      }
+    } catch (_) {
+      // Fallback: tenta base + sequência _1..maxSequential sem depender da API do GitHub
+      const trySingle = (src) =>
+        new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+
+      for (const { prefix } of prefixes) {
+        manifest[prefix] = `./${folder}/${prefix}.png`;
+        for (let i = 1; i <= maxSequential; i++) {
+          const key = `${prefix}_${i}`;
+          const src = `./${folder}/${key}.png`;
+          const exists = await trySingle(src);
+          if (!exists) break;
+          manifest[key] = src;
+        }
+      }
+    }
+
+    if (Object.keys(manifest).length === 0) return;
 
     try {
       const loaded = await loadImages(manifest);
       Object.assign(this.images, loaded);
-
-      // Aliases esperados por cls_Player e cls_World
-      this.images.personSpriteSheet = this.images.personSpriteSheet || this.images.person;
-      this.images.floor = this.images.floor || this.images.chao;
-      this.images.ceiling = this.images.ceiling || this.images.teto;
-      this.images.pillar = this.images.pillar || this.images.pilar;
-      this.images.forest = this.images.forest || this.images.floresta;
-
-      if (this.game && this.game.images) {
-        Object.assign(this.game.images, this.images);
-      }
-
+      this.applyImageAliases();
       this.rebuildVariantSets();
     } catch (err) {
-      console.warn("[Cheats] Falha ao carregar manifesto de variantes:", err);
+      console.warn("[Cheats] Falha ao carregar variantes:", err);
     }
   }
 }
