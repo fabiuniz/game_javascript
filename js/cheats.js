@@ -53,13 +53,39 @@ class cls_Cheats {
   }
 
   rebuildVariantSets() {
-    this.variantSets = {
-      floor: ["chao", "chao_1", "chao_2", "chao_3"].filter((k) => this.images[k]),
-      forest: ["floresta", "floresta_1", "floresta_2", "floresta_3"].filter((k) => this.images[k]),
-      ceiling: ["teto", "teto_1", "teto_2", "teto_3"].filter((k) => this.images[k]),
-      pillar: ["pilar", "pilar_1", "pilar_2", "pilar_3"].filter((k) => this.images[k]),
-      player: ["person", "person_1", "person_2", "person_3", "person_4"].filter((k) => this.images[k]),
+    const prefixMap = {
+      floor: "chao",
+      forest: "floresta",
+      ceiling: "teto",
+      pillar: "pilar",
+      player: "person",
     };
+
+    const allKeys = Object.keys(this.images || {});
+
+    const getVariants = (prefix) => {
+      const regex = new RegExp(`^${prefix}(?:_(\\d+))?$`);
+
+      return allKeys
+        .map((key) => {
+          const match = key.match(regex);
+          if (!match) return null;
+          return {
+            key,
+            index: match[1] !== undefined ? Number(match[1]) : -1, // base ("chao") vem antes de "_1"
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.index - b.index)
+        .map((item) => item.key);
+    };
+
+    this.variantSets = Object.fromEntries(
+      Object.entries(prefixMap).map(([category, prefix]) => [
+        category,
+        getVariants(prefix),
+      ])
+    );
   }
 
   isGamepadButtonJustPressed(buttonIndex) {
@@ -179,45 +205,50 @@ class cls_Cheats {
     }
   }
 
+  probeImage(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const sep = url.includes("?") ? "&" : "?";
+      img.onload = () => resolve(url);
+      img.onerror = () => resolve(null);
+      img.src = `${url}${sep}t=${Date.now()}`;
+    });
+  }
+
+  async buildDynamicManifest(basePath = "./assets/images", maxPerGroup = 50, stopOnMissing = true) {
+    const prefixes = ["person", "chao", "teto", "pilar", "floresta"];
+    const manifest = {};
+
+    for (const prefix of prefixes) {
+      const baseUrl = `${basePath}/${prefix}.png`;
+      if (await this.probeImage(baseUrl)) {
+        manifest[prefix] = baseUrl;
+      }
+
+      for (let i = 1; i <= maxPerGroup; i++) {
+        const key = `${prefix}_${i}`;
+        const url = `${basePath}/${key}.png`;
+        const found = await this.probeImage(url);
+
+        if (!found) {
+          if (stopOnMissing) break;
+          continue;
+        }
+
+        manifest[key] = found;
+      }
+    }
+
+    return manifest;
+  }
+
   async loadVariantsManifest() {
     if (typeof loadImages !== "function") return;
     if (this._manifestLoaded) return;
     this._manifestLoaded = true;
 
-    const manifest = {
-      // Personagem
-      person: "./assets/images/person.png",
-      person_1: "./assets/images/person_1.png",
-      person_2: "./assets/images/person_2.png",
-      person_3: "./assets/images/person_3.png",
-      person_4: "./assets/images/person_4.png",
-
-      // Chão
-      chao: "./assets/images/chao.png",
-      chao_1: "./assets/images/chao_1.png",
-      chao_2: "./assets/images/chao_2.png",
-      chao_3: "./assets/images/chao_3.png",
-
-      // Teto
-      teto: "./assets/images/teto.png",
-      teto_1: "./assets/images/teto_1.png",
-      teto_2: "./assets/images/teto_2.png",
-      teto_3: "./assets/images/teto_3.png",
-
-      // Pilar
-      pilar: "./assets/images/pilar.png",
-      pilar_1: "./assets/images/pilar_1.png",
-      pilar_2: "./assets/images/pilar_2.png",
-      pilar_3: "./assets/images/pilar_3.png",
-
-      // Floresta
-      floresta: "./assets/images/floresta.png",
-      floresta_1: "./assets/images/floresta_1.png",
-      floresta_2: "./assets/images/floresta_2.png",
-      floresta_3: "./assets/images/floresta_3.png",
-    };
-
     try {
+      const manifest = await this.buildDynamicManifest("./assets/images", 50, false);
       const loaded = await loadImages(manifest);
       Object.assign(this.images, loaded);
 

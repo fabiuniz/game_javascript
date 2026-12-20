@@ -5,6 +5,33 @@ cd ${ROTEIRO_DIR}
 
 cat <<'EOF' > prompt.txt
 
+Atue como um artista especialista em pixel art retrô/16-bit e assets de jogo.
+Use a imagem `.png` anexada no contexto como referência visual de estrutura, composição, pose, silhueta e nível de detalhe, aplicando a solicitação e o contexto fornecidos no prompt.
+
+Regras obrigatórias:
+1. Proporção e dimensões: siga a proporção e as dimensões indicadas na instrução ou no arquivo de referência, sem distorcer ou espremer o desenho.
+2. Estilo e legibilidade: pixel art nítida, com formas claras, contraste definido e cores coerentes com o tema/ambiente pedido; evite borrões ou microdetalhes difusos.
+3. Modo de cor e formato: RGB, `.png`, sem texto ou marcas d'água (e sem canal alfa/transparência quando o modo RGB for exigido).
+4. Retorne a imagem final gerada para salvamento em disco.
+5. Se a imagem for uma sprite com varios frames considere a imagem de referencia de acordo cada sprite.
+
+----------------------------
+Metadados da imagem:
+Imagem (alvo): {{TARGET_FILE}} | dimensões={{TARGET_W}}x{{TARGET_H}} | modo={{TARGET_MODE}} | formato={{TARGET_FORMAT}}
+Imagem (referência): {{REF_FILE}} | dimensões={{REF_W}}x{{REF_H}} | modo={{REF_MODE}} | formato={{REF_FORMAT}}
+
+Papel: Especialista em pixel art 16-bit e assets de jogo.
+
+Objetivo:
+Gerar um novo personagem aplicando as características visuais de {{REF_FILE}} sobre a estrutura de {{TARGET_FILE}}, de acordo com {{EXTRA_CONTEXT}}.
+
+Regras obrigatórias:
+1. Dimensões e proporção: priorize estritamente a proporção e o enquadramento de {{TARGET_FILE}} ({{TARGET_W}}x{{TARGET_H}}); ignore a proporção de {{REF_FILE}}.
+2. Identidade e sprites: substitua o sujeito original de {{TARGET_FILE}} pela identidade de {{REF_FILE}} em todos os quadros/elementos, mantendo grade, espaçamento, poses e coerência entre sprites (incluindo variações especiais presentes em {{TARGET_FILE}}).
+3. Estilo e fundo: pixel art nítida, alto contraste, sem borrões, sem texto ou marcas d'água. Respeite {{BACKGROUND_POLICY}} (ex.: transparente ou sólido).
+4. Saída: gere o resultado pronto para pós-processamento determinístico ({{FINAL_W}}x{{FINAL_H}}, {{FINAL_MODE}}, {{FINAL_FORMAT}}).
+----------------------------
+
 Crie um asset em pixel art no tema [NOME DO AMBIENTE] (ex.: nuvens, vulcão, caverna de cristal, cyberpunk), usando a imagem anexada como referência visual de estrutura, composição e nível de detalhe.
   Regras obrigatórias:
   Proporção exata do arquivo: siga rigorosamente a proporção da imagem de referência (quadrada, horizontal panorâmica ou vertical estreita), sem distorcer ou espremer o desenho.

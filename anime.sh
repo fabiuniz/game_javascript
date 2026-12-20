@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# skill: repo_architect
 set -euo pipefail
 
 SRC_PATH="${BASH_SOURCE[0]:-$0}"
