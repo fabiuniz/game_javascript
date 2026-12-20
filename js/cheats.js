@@ -257,9 +257,11 @@ class cls_Cheats {
     this._manifestLoaded = true;
 
     try {
-      const manifest = await this.buildDynamicManifest("./assets/images", 50, false);
+      const manifest = await this.buildDynamicManifest("./assets/images", 4, 50);
       const loaded = await loadImages(manifest);
-      Object.assign(this.images, loaded);
+      if (loaded && typeof loaded === "object") {
+        Object.assign(this.images, loaded);
+      }
 
       // Aliases esperados por cls_Player e cls_World
       this.images.personSpriteSheet = this.images.personSpriteSheet || this.images.person;
