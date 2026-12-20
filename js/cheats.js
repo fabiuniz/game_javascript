@@ -215,7 +215,7 @@ class cls_Cheats {
     });
   }
 
-  async buildDynamicManifest(basePath = "./assets/images", maxPerGroup = 50, stopOnMissing = true) {
+  async buildDynamicManifest(basePath = "./assets/images", lookaheadAfterLast = 4, hardCap = 50) {
     const prefixes = ["person", "chao", "teto", "pilar", "floresta"];
     const manifest = {};
 
@@ -225,17 +225,26 @@ class cls_Cheats {
         manifest[prefix] = baseUrl;
       }
 
-      for (let i = 1; i <= maxPerGroup; i++) {
+      let lastFoundIndex = 0;
+      let missesSinceLastFound = 0;
+
+      for (let i = 1; i <= hardCap; i++) {
+        // Se já achamos imagens e já erramos N seguidas após a última encontrada, encerra este prefixo
+        if (lastFoundIndex > 0 && missesSinceLastFound >= lookaheadAfterLast) {
+          break;
+        }
+
         const key = `${prefix}_${i}`;
         const url = `${basePath}/${key}.png`;
         const found = await this.probeImage(url);
 
-        if (!found) {
-          if (stopOnMissing) break;
-          continue;
+        if (found) {
+          manifest[key] = found;
+          lastFoundIndex = i;
+          missesSinceLastFound = 0;
+        } else {
+          missesSinceLastFound += 1;
         }
-
-        manifest[key] = found;
       }
     }
 
