@@ -1,9 +1,11 @@
-<!-- 
-  Tags: Dev
-  Label: 🎮 Jogo JS (JavaScript)
-  Description:🌍 Descrição de um projeto de jogo baseado em JavaScript.
-  technical_requirement: JavaScript, HTML, CSS, Git, Game Development, Algorithms, Frontend, Web
-  path_hook: hookfigma.hook8
+<!--
+Label: 🎮 Jogo JS (JavaScript)
+Description: 🌍 Descrição de um projeto de jogo baseado em JavaScript.
+technical_requirement: JavaScript, HTML, CSS, Git, Game Development, Algorithms, Frontend, Web.
+skills: Lógica de Programação, Resolução de Problemas, Pensamento Crítico e Análise.
+professions: Desenvolvedor(a) Front-End, Desenvolvedor(a) Full Stack.
+Tags: Dev
+path_hook: hookfigma.hook8
 -->
 
 # 🎮 Megaman Runner — Aprenda Programação Criando um Jogo em JS!
